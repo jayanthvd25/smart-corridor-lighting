@@ -628,70 +628,70 @@
 
 //RELAY FINAL TESTING 
 
-#include <stdio.h>
+// #include <stdio.h>
 
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
+// #include "freertos/FreeRTOS.h"
+// #include "freertos/task.h"
 
-#include "driver/gpio.h"
+// #include "driver/gpio.h"
 
-#include "esp_log.h"
-#include "esp_err.h"
+// #include "esp_log.h"
+// #include "esp_err.h"
 
-// Relay GPIO pins
-#define RELAY1_GPIO GPIO_NUM_10
-#define RELAY2_GPIO GPIO_NUM_11
+// // Relay GPIO pins
+// #define RELAY1_GPIO GPIO_NUM_10
+// #define RELAY2_GPIO GPIO_NUM_11
 
-// Active LOW relay logic
-#define RELAY_ON  0
-#define RELAY_OFF 1
+// // Active LOW relay logic
+// #define RELAY_ON  0
+// #define RELAY_OFF 1
 
-static const char *TAG = "RELAY_TEST";
+// static const char *TAG = "RELAY_TEST";
 
-void app_main(void)
-{
-    // Configure relay GPIO pins as outputs
-    gpio_config_t relay_config = {
-        .pin_bit_mask = (1ULL << RELAY1_GPIO) |
-                        (1ULL << RELAY2_GPIO),
-        .mode = GPIO_MODE_OUTPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE
-    };
+// void app_main(void)
+// {
+//     // Configure relay GPIO pins as outputs
+//     gpio_config_t relay_config = {
+//         .pin_bit_mask = (1ULL << RELAY1_GPIO) |
+//                         (1ULL << RELAY2_GPIO),
+//         .mode = GPIO_MODE_OUTPUT,
+//         .pull_up_en = GPIO_PULLUP_DISABLE,
+//         .pull_down_en = GPIO_PULLDOWN_DISABLE,
+//         .intr_type = GPIO_INTR_DISABLE
+//     };
 
-    ESP_ERROR_CHECK(gpio_config(&relay_config));
+//     ESP_ERROR_CHECK(gpio_config(&relay_config));
 
-    // Initially turn OFF both relays
-    ESP_ERROR_CHECK(gpio_set_level(RELAY1_GPIO, RELAY_OFF));
-    ESP_ERROR_CHECK(gpio_set_level(RELAY2_GPIO, RELAY_OFF));
+//     // Initially turn OFF both relays
+//     ESP_ERROR_CHECK(gpio_set_level(RELAY1_GPIO, RELAY_OFF));
+//     ESP_ERROR_CHECK(gpio_set_level(RELAY2_GPIO, RELAY_OFF));
 
-    ESP_LOGI(TAG, "2-Channel Relay Test Started");
+//     ESP_LOGI(TAG, "2-Channel Relay Test Started");
 
-    while (1)
-    {
-        // STEP 1: Relay 1 ON
-        ESP_LOGI(TAG, "Relay 1 ON | Relay 2 OFF");
+//     while (1)
+//     {
+//         // STEP 1: Relay 1 ON
+//         ESP_LOGI(TAG, "Relay 1 ON | Relay 2 OFF");
 
-        gpio_set_level(RELAY1_GPIO, RELAY_ON);
-        gpio_set_level(RELAY2_GPIO, RELAY_OFF);
+//         gpio_set_level(RELAY1_GPIO, RELAY_ON);
+//         gpio_set_level(RELAY2_GPIO, RELAY_OFF);
 
-        vTaskDelay(pdMS_TO_TICKS(3000));
+//         vTaskDelay(pdMS_TO_TICKS(3000));
 
-        // STEP 2: Relay 2 ON
-        ESP_LOGI(TAG, "Relay 1 OFF | Relay 2 ON");
+//         // STEP 2: Relay 2 ON
+//         ESP_LOGI(TAG, "Relay 1 OFF | Relay 2 ON");
 
-        gpio_set_level(RELAY1_GPIO, RELAY_OFF);
-        gpio_set_level(RELAY2_GPIO, RELAY_ON);
+//         gpio_set_level(RELAY1_GPIO, RELAY_OFF);
+//         gpio_set_level(RELAY2_GPIO, RELAY_ON);
 
-        vTaskDelay(pdMS_TO_TICKS(3000));
+//         vTaskDelay(pdMS_TO_TICKS(3000));
 
-        // STEP 3: Both relays OFF
-        ESP_LOGI(TAG, "Both Relays OFF");
+//         // STEP 3: Both relays OFF
+//         ESP_LOGI(TAG, "Both Relays OFF");
 
-        gpio_set_level(RELAY1_GPIO, RELAY_OFF);
-        gpio_set_level(RELAY2_GPIO, RELAY_OFF);
+//         gpio_set_level(RELAY1_GPIO, RELAY_OFF);
+//         gpio_set_level(RELAY2_GPIO, RELAY_OFF);
 
-        vTaskDelay(pdMS_TO_TICKS(3000));
-    }
-}
+//         vTaskDelay(pdMS_TO_TICKS(3000));
+//     }
+// }
